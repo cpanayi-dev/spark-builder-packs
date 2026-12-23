@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<title>Spark Builder Pack for portab · UA Universe</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #10162a; --bg-2: #1b2238; --bg-3: #172744; --line: #2a3352;
+    --ink: #fafafa; --body: #d7d5dc; --muted: #a9a6b4;
+    --mint: #99ccb9; --mint-hi: #5ee9b5; --cyan: #3fd8f0; --link: #8ec5ff;
+    --display: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--body); font: 15px/1.6 var(--sans); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { margin: 0; size: 1200px 4200px; }
+  a { color: var(--link); text-decoration: none; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+
+  nav { border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 14px; height: 68px; }
+  .logo { font: 700 22px var(--display); letter-spacing: -0.4px; color: var(--ink); }
+  .logo span { color: var(--mint); }
+  .pill { border: 1px solid var(--mint); color: var(--mint); border-radius: 9999px; padding: 1px 10px; font-size: 12px; font-weight: 500; }
+  nav .to { margin-left: auto; color: var(--muted); font-size: 13px; }
+
+  .hero { text-align: center; padding: 72px 0 48px; }
+  .eyebrow { color: var(--mint); font-weight: 700; font-size: 16px; letter-spacing: 0.6px; }
+  h1 { font: 700 48px/1.08 var(--display); letter-spacing: -1px; color: var(--ink); margin: 14px 0 18px; }
+  h1 em, h2 em { font-style: normal; color: var(--mint); }
+  .hero p { font-size: 19px; color: var(--body); margin: 0 auto; max-width: 560px; }
+
+  section { padding: 36px 0; }
+  h2 { font: 700 30px/1.15 var(--display); letter-spacing: -0.5px; color: var(--ink); margin: 0 0 18px; }
+  .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 24px; padding: 28px; }
+
+  .linkbox { display: flex; gap: 10px; align-items: center; background: #0c1122; border: 1px solid var(--line); border-radius: 12px; padding: 12px 12px 12px 16px; margin: 14px 0 10px; }
+  .linkbox code { flex: 1; font: 13px var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+  .copy { flex: none; border: 1px solid var(--mint); color: var(--mint); background: none; border-radius: 9999px; padding: 6px 14px; font: 500 13px var(--sans); cursor: pointer; }
+  .copy:hover { background: rgba(153, 204, 185, 0.12); }
+  .copy.done { background: var(--mint); color: var(--bg); }
+  .small { font-size: 13px; color: var(--muted); }
+
+  .steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .steps3 .card { padding: 22px; }
+  .steps3 h3 { font: 700 21px var(--display); color: var(--mint); margin: 0 0 6px; }
+  .steps3 p { margin: 0; font-size: 14px; }
+
+  .money { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .big { font: 700 44px/1 var(--display); color: var(--ink); letter-spacing: -1px; }
+  .big small { font: 500 15px var(--sans); color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+  .soon { display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--bg); background: var(--mint); border-radius: 9999px; padding: 2px 9px; vertical-align: middle; }
+  .money .card.dim .big { color: var(--muted); }
+
+  ol.go { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 14px; }
+  ol.go > li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; }
+  ol.go > li::before { content: counter(s); width: 36px; height: 36px; border-radius: 9999px; display: grid; place-items: center; font: 700 15px var(--display); color: var(--bg); background: linear-gradient(90deg, var(--mint-hi), var(--cyan)); }
+  ol.go h4 { margin: 4px 0 4px; color: var(--ink); font-size: 16px; font-weight: 600; }
+  ol.go p { margin: 0; }
+  .say { font-style: italic; color: var(--ink); }
+
+  .tabs { display: inline-flex; background: #0c1122; border: 1px solid var(--line); border-radius: 9999px; padding: 3px; margin: 10px 0 0; }
+  .tab { border: 0; background: none; color: var(--muted); font: 500 13px var(--sans); padding: 5px 14px; border-radius: 9999px; cursor: pointer; }
+  .tab.on { background: var(--bg-3); color: var(--ink); }
+  .panel { display: none; } .panel.on { display: block; }
+  .panel .linkbox { margin: 8px 0 0; }
+  @media print {
+    .tabs { display: none; }
+    .panel { display: block !important; }
+    .panel::before { display: block; margin: 12px 0 0; color: var(--muted); font: 500 13px var(--sans); }
+    #claude::before { content: "Claude Code"; } #codex::before { content: "Codex"; }
+    .copy { display: none; }
+  }
+
+  pre { margin: 12px 0 0; background: #0c1122; border: 1px solid var(--line); border-radius: 12px; padding: 16px; font: 13px/1.7 var(--mono); color: var(--body); overflow-x: auto; }
+  pre .k { color: var(--link); } pre .s { color: var(--mint); } pre .c { color: #6f7590; }
+
+  ul.know { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  ul.know li { padding-left: 20px; position: relative; }
+  ul.know li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 7px; height: 7px; border-radius: 9999px; background: var(--mint); }
+  ul.know b { color: var(--ink); font-weight: 600; }
+
+  .cta { display: inline-block; margin-top: 18px; padding: 12px 26px; border-radius: 9999px; background: linear-gradient(90deg, var(--mint-hi), var(--cyan)); color: var(--bg); font-weight: 600; font-size: 15px; }
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0 48px; color: var(--muted); font-size: 13px; }
+  footer b { color: var(--ink); font-weight: 600; }
+
+  .review { position: sticky; top: 0; z-index: 5; background: #0a0f1f; border-bottom: 1px dashed var(--line); font-size: 12px; color: var(--muted); }
+  .review .wrap { display: flex; align-items: center; gap: 10px; height: 40px; }
+  .review .tabs { margin: 0; }
+  .state-before .after-only, .state-after .before-only { display: none !important; }
+  .pending { display: flex; gap: 12px; align-items: center; background: #0c1122; border: 1px dashed var(--line); border-radius: 12px; padding: 14px 16px; margin: 14px 0 10px; color: var(--muted); font-size: 14px; }
+  .pending .dot { width: 8px; height: 8px; border-radius: 9999px; background: var(--mint); box-shadow: 0 0 0 4px rgba(153,204,185,.15); flex: none; }
+  .send { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .send li { background: #0c1122; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+  .send b { color: var(--ink); font-weight: 600; } .send span { display: block; font-size: 13px; color: var(--muted); }
+  .btn2 { display: inline-block; margin-top: 12px; padding: 9px 20px; border-radius: 9999px; border: 1px solid var(--mint); color: var(--mint); font-weight: 500; font-size: 14px; }
+  .cta.sm { margin-top: 12px; padding: 10px 22px; font-size: 14px; }
+  .state-after ol.go > li.pre { opacity: .5; }
+  .state-after ol.go > li.pre::before { content: "\2713"; }
+  .state-after ol.go > li.pre p, .state-after ol.go > li.pre .send, .state-after ol.go > li.pre a { display: none; }
+  .state-after ol.go > li.pre p.done-note { display: block; }
+  .done-note { display: none; color: var(--muted); }
+  .ready { border-color: rgba(153,204,185,.5); box-shadow: 0 0 0 1px rgba(153,204,185,.15), 0 18px 40px -18px rgba(94,233,181,.25); }
+  ol.go > li + li { border-top: 1px solid var(--line); padding-top: 16px; }
+  @media (max-width: 700px) { .steps3, .money { grid-template-columns: 1fr; } h1 { font-size: 36px; } }
+</style>
+</head>
+<body class="state-before">
+
+  <nav><div class="wrap">
+    <div class="logo">UA<span>Universe</span></div><span class="pill">Builder Pack</span>
+    <div class="to">For portab</div>
+  </div></nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Spark Builder Pilot</div>
+      <h1>Your Add On sells Spark.<br><em>You get paid.</em></h1>
+      <p class="before-only">Hey portab, here's everything you need. It starts with a quick sign-up, then your coding agent does most of the work.</p>
+    </header>
+
+    <section>
+      <h2>How it <em>works</em></h2>
+      <div class="steps3">
+        <div class="card"><h3>Build</h3><p>Give your Add On a free tier anyone can use, and a Spark tier built on Spark plugins.</p></div>
+        <div class="card"><h3>Offer</h3><p>People without Spark see "Subscribe to Spark to hear more". One click opens the cart.</p></div>
+        <div class="card"><h3>Earn</h3><p>When they subscribe through your link, the sale goes to you.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What you <em>earn</em></h2>
+      <div class="money">
+        <div class="card"><div class="big">$3<small>per monthly subscription</small></div><p class="small" style="margin:12px 0 0">UAD Spark Studio, monthly. Anyone who subscribes through your link counts, new to UA or not.</p></div>
+        <div class="card dim"><div class="big">$10<small>per annual</small><span class="soon">Coming soon</span></div><p class="small" style="margin:12px 0 0">We'll send you an annual link when it's ready. Nothing to change in your Add On.</p></div>
+      </div>
+      <p class="small" style="margin:14px 0 0">Impact pays you once your balance hits $10.</p>
+    </section>
+
+    <section>
+      <h2>Get <em>set up</em></h2>
+      <div class="card">
+        <ol class="go">
+          <li class="pre"><div><h4>Join UA on Impact</h4>
+            <p class="done-note">Done.</p>
+            <p>Impact is the platform that tracks your sales and pays you. Sign up through this link and you'll go straight to UA's builder terms. Along the way it asks for your tax details and how you'd like to be paid.</p>
+            <a class="cta sm" href="https://app.impact.com/campaign-campaign-info-v2/Universal-Audio.brand?io=Qu8vVzlVS5VJxUGjS3XqT%2F3yuC1FFFORU1lmlvw5RnUgct37%2BY3gl3nO%2FS6ryTQf">Join on Impact</a>
+          </div></li>
+          <li class="pre"><div><h4>Send us your details</h4>
+            <p class="done-note">Done.</p>
+            <p>Once you're in, we need four things:</p>
+            <ul class="send">
+              <li><b>Your Impact partner ID</b><span>It's shown in your Impact account once you've joined.</span></li>
+              <li><b>Your GitHub username</b><span>The builder kit is a private repo, so we'll add you to it.</span></li>
+              <li><b>The email you joined Impact with</b><span>So we can find you on UA's side.</span></li>
+              <li><b>The Add On you're planning</b><span>The one you'll add a Spark tier to. A rough idea is fine.</span></li>
+            </ul>
+            <a class="btn2" href="mailto:cpanayi@uaudio.com?subject=Spark%20builder%20pilot%3A%20my%20details&body=Hi%20UA%20team%2C%0A%0AI%27ve%20joined%20on%20Impact.%20Here%20are%20my%20details%3A%0A%0AImpact%20partner%20ID%3A%20%0AGitHub%20username%3A%20%0AEmail%20I%20joined%20Impact%20with%3A%20%0AAdd%20On%20I%27m%20adding%20a%20Spark%20tier%20to%3A%20%0A%0AThanks%21">Email us your details</a>
+          </div></li>
+          <li class="pre"><div><h4>Get your link</h4>
+            <p class="done-note">Done. It's at the top of this page.</p>
+            <p>We make your personal Impact link, check it works, and send it with access to the builder kit. It opens the UA Store with UAD Spark Studio already in the cart, and every sale through it is credited to you.</p>
+            <div class="pending before-only"><span class="dot"></span>Your link will be here once you've joined and sent your details.</div>
+          </div></li>
+          <li><div><h4>Install the plugin</h4>
+            <p>Run these once, in whichever coding agent you use. They work once you've accepted the GitHub invite.</p>
+            <div class="tabs"><button class="tab on" data-tab="claude">Claude Code</button><button class="tab" data-tab="codex">Codex</button></div>
+            <div class="panel on" id="claude">
+              <div class="linkbox"><code id="c1">claude plugin marketplace add cpanayi-dev/spark-builder-kit</code><button class="copy" data-copy="c1">Copy</button></div>
+              <div class="linkbox"><code id="c2">claude plugin install ua-spark-offer@spark-builder-kit</code><button class="copy" data-copy="c2">Copy</button></div>
+            </div>
+            <div class="panel" id="codex">
+              <div class="linkbox"><code id="x1">codex plugin marketplace add cpanayi-dev/spark-builder-kit</code><button class="copy" data-copy="x1">Copy</button></div>
+              <div class="linkbox"><code id="x2">codex plugin add ua-spark-offer@spark-builder-kit</code><button class="copy" data-copy="x2">Copy</button></div>
+            </div>
+          </div></li>
+          <li><div><h4>Ask your agent to build it</h4>
+            <p>Open your Add On's folder and say: <span class="say">"Add a Spark tier and the Spark offer to this Add On. Here's my pack."</span> Then paste this page in. It'll suggest a free and Spark split, and you decide.</p>
+          </div></li>
+          <li><div><h4>Check it</h4>
+            <p>Ask <span class="say">"Is my Spark offer ready to ship?"</span>, then open your Add On in LUNA and click the button to make sure the cart opens.</p>
+          </div></li>
+          <li><div><h4>Send it to us</h4>
+            <p>We'll make sure your click shows up in Impact. Then ship it the way you normally would.</p>
+          </div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>Your <em>config file</em></h2>
+      <p style="margin:0">Your agent saves this as <code style="font:13px var(--mono);color:var(--ink)">spark-offer.config.js</code> in your Add On. You'll only touch it if you're doing things by hand.</p>
+<pre id="cfg">globalThis.SPARK_OFFER_CONFIG = {
+  <span class="k">link</span>: <span class="s before-only">'&lt;your link from step 3&gt;'</span>,
+  <span class="k">addOnId</span>: <span class="s">'&lt;your Add On's id&gt;'</span>,  <span class="c">// your agent fills this in</span>
+  <span class="k">sparkPlugins</span>: [],  <span class="c">// your agent fills in the Spark plugins your Spark tier uses</span>
+  <span class="k">preview</span>: true,   <span class="c">// lets you see the offer with your NFR. Off before you ship</span>
+};</pre>
+    </section>
+
+    <section>
+      <h2>Good to <em>know</em></h2>
+      <div class="card">
+        <ul class="know">
+          <li><b>Use any Spark plugins you like.</b> Just not the free ones (people already have them) or ones outside Spark (subscribing wouldn't unlock them). The check catches both.</li>
+          <li><b>Pick at least one plugin that doesn't come with Volt.</b> Volt owners get a handful of Spark plugins free, so they'd never see your offer otherwise.</li>
+          <li><b>You have Spark through your NFR,</b> so you won't see your own offer unless <code style="font:13px var(--mono)">preview</code> is on.</li>
+          <li><b>Cookies matter.</b> A sale only counts if the buyer accepts marketing cookies on uaudio.com. In the UK and EU that's off by default.</li>
+          <li><b>Last click wins</b> within 30 days. If they click someone else's UA link after yours, that link gets the sale.</li>
+        </ul>
+      </div>
+      <a class="cta" href="https://github.com/cpanayi-dev/spark-builder-kit#readme">Open the full guide</a>
+      <div class="small" style="margin-top:8px">It's in the builder kit on GitHub, so you'll need access first (step 3).</div>
+    </section>
+
+    <footer>
+      Questions about any of this? Email the UA team at <a href="mailto:cpanayi@uaudio.com">cpanayi@uaudio.com</a> (Connor Panayi, Technical Developer Relations).<br>
+      © 2026 Universal Audio
+    </footer>
+  </div>
+
+<script>
+  document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', () => {
+    navigator.clipboard?.writeText(document.getElementById(b.dataset.copy).innerText);
+    b.textContent = 'Copied'; b.classList.add('done');
+    setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1500);
+  }));
+  document.querySelectorAll('.tab[data-tab]').forEach((t) => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab[data-tab]').forEach((x) => x.classList.toggle('on', x === t));
+    document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === t.dataset.tab));
+  }));
+</script>
+</body>
+</html>
